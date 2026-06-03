@@ -1,0 +1,31 @@
+[Unit]
+Description=BrightDash Desktop Shell (labwc) on %I
+After=systemd-user-sessions.service
+Wants=dbus.socket systemd-logind.service
+After=dbus.socket systemd-logind.service
+Conflicts=getty@%i.service
+After=getty@%i.service
+
+[Service]
+Type=simple
+User=brightdash
+PAMName=login
+TTYPath=/dev/%I
+StandardInput=tty
+StandardOutput=journal
+StandardError=journal
+
+# labwc launches as a floating Wayland compositor.
+# BrightDash (Flutter shell) is configured as autostart in labwc config.
+ExecStart=/usr/bin/labwc -s /opt/brightdash/bright_dash
+
+Restart=always
+RestartSec=3
+
+# Environment for Wayland + audio.
+Environment=XDG_RUNTIME_DIR=/run/user/1000
+Environment=WLR_LIBINPUT_NO_DEVICES=1
+Environment=XDG_CONFIG_HOME=/home/brightdash/.config
+
+[Install]
+WantedBy=graphical.target

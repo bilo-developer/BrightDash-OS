@@ -1,0 +1,17 @@
+#!/bin/bash
+# BrightDash OS — Auto Config Script
+# This script is called automatically by lb config.
+
+lb config noauto \
+    --distribution trixie \
+    --binary-images iso-hybrid \
+    --architectures amd64 \
+    --archive-areas "main contrib non-free non-free-firmware" \
+    --bootappend-live "boot=live quiet splash" \
+    --debian-installer false \
+    --memtest none \
+    --iso-application "BrightDash OS" \
+    --iso-publisher "BrightDash" \
+    --iso-volume "BrightDash OS v2.0" \
+    --apt-recommends false \
+    "${@}"

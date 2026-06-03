@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<title>Winux OS - Lock Screen Settings</title>
+<style>
+    body {
+      background-color: #131313;
+      color: #e5e2e1;
+      overflow: hidden;
+      height: 100vh;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      vertical-align: middle;
+    }
+    .mica-effect {
+      backdrop-filter: blur(40px) saturate(150%);
+      background-color: rgba(32, 32, 32, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .glass-card {
+      backdrop-filter: blur(10px);
+      background-color: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .active-nav-indicator {
+      position: absolute;
+      left: 0;
+      width: 4px;
+      height: 16px;
+      background-color: #a3c9ff;
+      border-radius: 0 4px 4px 0;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+  </style>
+</head>
+<body class="font-body-base text-body-base">
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+                  "primary-fixed-dim": "#a3c9ff",
+                  "on-primary-fixed-variant": "#004883",
+                  "primary-fixed": "#d3e3ff",
+                  "error": "#ffb4ab",
+                  "surface-container-lowest": "#0e0e0e",
+                  "on-background": "#e5e2e1",
+                  "tertiary-fixed": "#ffdbc8",
+                  "tertiary": "#ffb689",
+                  "secondary": "#ffb59e",
+                  "error-container": "#93000a",
+                  "tertiary-fixed-dim": "#ffb689",
+                  "on-tertiary": "#512300",
+                  "on-error": "#690005",
+                  "secondary-fixed": "#ffdbd0",
+                  "on-secondary-fixed": "#3a0b00",
+                  "inverse-primary": "#0060ab",
+                  "on-tertiary-container": "#ffffff",
+                  "primary-container": "#0078d4",
+                  "surface-bright": "#393939",
+                  "primary": "#a3c9ff",
+                  "tertiary-container": "#bc5b00",
+                  "outline-variant": "#404752",
+                  "surface-container": "#202020",
+                  "surface-tint": "#a3c9ff",
+                  "surface-container-high": "#2a2a2a",
+                  "surface-container-highest": "#353535",
+                  "on-secondary-container": "#ffe7e0",
+                  "on-primary-container": "#ffffff",
+                  "surface-dim": "#131313",
+                  "inverse-on-surface": "#303030",
+                  "on-primary": "#00315c",
+                  "on-surface": "#e5e2e1",
+                  "on-error-container": "#ffdad6",
+                  "surface-variant": "#353535",
+                  "surface-container-low": "#1b1b1c",
+                  "background": "#131313",
+                  "surface": "#131313",
+                  "on-tertiary-fixed-variant": "#743500",
+                  "on-surface-variant": "#c0c7d4",
+                  "on-secondary-fixed-variant": "#852400",
+                  "on-secondary": "#5e1700",
+                  "on-primary-fixed": "#001c39",
+                  "outline": "#8a919e",
+                  "on-tertiary-fixed": "#311300",
+                  "secondary-fixed-dim": "#ffb59e",
+                  "inverse-surface": "#e5e2e1",
+                  "secondary-container": "#c33900"
+          },
+          "borderRadius": {
+                  "DEFAULT": "0.25rem",
+                  "lg": "0.5rem",
+                  "xl": "0.75rem",
+                  "full": "9999px"
+          },
+          "spacing": {
+                  "window-padding": "24px",
+                  "taskbar-height": "48px",
+                  "unit": "4px",
+                  "margin-mobile": "16px",
+                  "margin-desktop": "24px",
+                  "gutter": "16px"
+          },
+          "fontFamily": {
+                  "headline-md": ["Inter"],
+                  "title-lg": ["Inter"],
+                  "label-mono": ["Geist"],
+                  "display-lg-mobile": ["Inter"],
+                  "display-lg": ["Inter"],
+                  "body-base": ["Inter"],
+                  "body-sm": ["Inter"]
+          },
+          "fontSize": {
+                  "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                  "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "500"}],
+                  "label-mono": ["13px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                  "display-lg-mobile": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                  "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                  "body-base": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                  "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+          }
+        },
+      },
+    }
+  </script>
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between h-taskbar-height px-margin-desktop bg-surface/60 backdrop-blur-md border-b border-white/10 shadow-sm">
+<div class="flex items-center gap-4">
+<span class="font-headline-md text-headline-md font-bold text-primary">Winux OS</span>
+<div class="flex items-center gap-2 px-3 py-1 bg-white/5 rounded-lg border border-white/5 ml-4">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">search</span>
+<input class="bg-transparent border-none outline-none text-body-sm text-on-surface w-48 focus:ring-0" placeholder="Search settings..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-margin-desktop">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors cursor-pointer">wifi</span>
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors cursor-pointer">battery_full</span>
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors cursor-pointer">volume_up</span>
+<div class="flex flex-col items-end">
+<span class="text-label-mono font-label-mono text-[11px]">10:24 AM</span>
+<span class="text-label-mono font-label-mono text-[10px] opacity-60">OCT 24, 2024</span>
+</div>
+</div>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-white/20">
+<img alt="User Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvJoSSW3Z4gdeMT3DZcvn3SDjSBnPvbZpF_7sSWV_NuWw7qmS54YMAYW_BR-Y3Pib-wyVklcOmqY5nmWrOPOJmOmSwrbbOoUklW-lVSFxPmkfZ3i0JsccMuH5pCtCF-sfQaY9DhhWNF3vhVGOxNKtghg-WGVjHEcBKPtAAHWqPssAwf-h-VHx301D0OAcCpCbZH83dmbaRLZuwhx8upXTlcRnmtg5bZzWv9YoOU1-MJPmfmY0l-iXhBifbe7vyOpwNdpUhr2mTYTE"/>
+</div>
+</div>
+</header>
+<!-- Main Content Layout -->
+<main class="pt-taskbar-height h-screen flex overflow-hidden">
+<!-- Sidebar Navigation -->
+<aside class="w-72 mica-effect border-r border-white/5 p-4 flex flex-col gap-2">
+<div class="px-3 py-4 flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container">settings</span>
+</div>
+<div>
+<h1 class="font-title-lg text-title-lg leading-tight">Settings</h1>
+<p class="text-body-sm text-on-surface-variant">System preferences</p>
+</div>
+</div>
+<nav class="flex flex-col gap-1 mt-4">
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-white/5 rounded-lg transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">monitor</span>
+<span class="font-body-base text-body-base">System</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-white/5 rounded-lg transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">devices</span>
+<span class="font-body-base text-body-base">Devices</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-white/5 rounded-lg transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">wifi</span>
+<span class="font-body-base text-body-base">Network</span>
+</a>
+<div class="mt-4 px-3 text-[11px] font-bold text-on-surface-variant/50 uppercase tracking-widest">Personalization</div>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-white/5 rounded-lg transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">palette</span>
+<span class="font-body-base text-body-base">Background</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 bg-primary-container/20 text-primary rounded-lg transition-colors group relative" href="#">
+<div class="active-nav-indicator"></div>
+<span class="material-symbols-outlined">lock</span>
+<span class="font-body-base text-body-base font-semibold">Lock Screen</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-white/5 rounded-lg transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">font_download</span>
+<span class="font-body-base text-body-base">Fonts</span>
+</a>
+<div class="mt-4 px-3 text-[11px] font-bold text-on-surface-variant/50 uppercase tracking-widest">Security</div>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-white/5 rounded-lg transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">account_circle</span>
+<span class="font-body-base text-body-base">Accounts</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-white/5 rounded-lg transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">security</span>
+<span class="font-body-base text-body-base">Privacy &amp; Security</span>
+</a>
+</nav>
+<div class="mt-auto p-3 flex items-center gap-3 border-t border-white/5">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">power_settings_new</span>
+</div>
+<span class="text-body-sm font-medium">Felix's Session</span>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<section class="flex-1 overflow-y-auto bg-surface-dim p-window-padding scroll-smooth">
+<div class="max-w-4xl mx-auto space-y-8">
+<!-- Page Header -->
+<header>
+<h2 class="font-display-lg text-display-lg text-on-surface">Lock Screen</h2>
+<p class="text-on-surface-variant mt-2">Personalize the entry point to your Winux experience.</p>
+</header>
+<!-- Live Preview Section -->
+<div class="relative w-full aspect-video rounded-2xl overflow-hidden shadow-2xl border border-white/10 group">
+<img class="w-full h-full object-cover" data-alt="An ethereal abstract wallpaper for a computer desktop featuring swirling gradients of deep indigo, electric blue, and vibrant orange. The aesthetic is ultra-modern and clean with a soft focused depth. The composition is atmospheric and technical, suggesting high performance. Soft cinematic lighting illuminates the flowing gaseous shapes, creating a sense of digital calm and premium quality." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAusi2L9dg3cF4zFWqze-gIwcf-gPFdaq2ireR5VUgMROnFLtW9Z48Znq-cHSofH9y29yaecZoQ5_bAC5P5Uv30dDn5cajamyKqzDUlq5jarDWX-Fs3NrGybXzcQ0b1SlICSLeBnX8cZZY3wU2rPJajwdGvT2pfFAqX8FFODmNo7PO-qeUO-AWmx3hHCQzriGDxL8s3S7LD0RkiL9P5ldYjlOX_3BanguVlibl7-R4FzKm1vAdeDRvE5jVbjrPiSqJOkisOpHNpW18"/>
+<!-- Overlay Mockup Elements -->
+<div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+<div class="text-center">
+<span class="font-display-lg text-[84px] font-bold text-white tracking-tighter drop-shadow-2xl">10:24</span>
+<p class="text-title-lg text-white/90 font-medium -mt-2">Thursday, October 24</p>
+</div>
+</div>
+<!-- Bottom Status Widget Mock -->
+<div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-4">
+<div class="glass-card px-4 py-2 rounded-full flex items-center gap-2 animate-pulse">
+<span class="material-symbols-outlined text-primary text-[18px]">calendar_today</span>
+<span class="text-label-mono text-[12px] text-white">Project Meeting in 15m</span>
+</div>
+<div class="glass-card w-10 h-10 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-white/70 text-[18px]">mail</span>
+</div>
+<div class="glass-card w-10 h-10 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-white/70 text-[18px]">partly_cloudy_day</span>
+</div>
+</div>
+<div class="absolute top-4 right-4 mica-effect px-3 py-1 rounded-full text-label-mono text-[10px] text-white/50 border border-white/10 uppercase tracking-widest">Live Preview</div>
+</div>
+<!-- Lock Screen Image Selection -->
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<h3 class="font-title-lg text-title-lg text-on-surface">Lock Screen Image</h3>
+<button class="px-4 py-1.5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-lg text-body-sm transition-all active:scale-95 flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">folder_open</span>
+              Browse
+            </button>
+</div>
+<div class="grid grid-cols-4 gap-4">
+<div class="relative aspect-[4/3] rounded-xl overflow-hidden cursor-pointer ring-2 ring-primary border-2 border-surface shadow-lg group">
+<img class="w-full h-full object-cover transition-transform group-hover:scale-110 duration-500" data-alt="A macro photograph of iridescent crystal formations glowing under a cool blue laboratory light. The surface of the crystals shows a spectrum of purple and teal colors. The atmosphere is technical, pristine, and sophisticated, matching a modern OS aesthetics with high contrast and sharp focus on geometric edges." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdKW7e9-ab9MriU222_PqBRjx8wwKPhdFH0Toc8D-MnDyYXK4UwesotkepK1_QxMTj7yZCY6Vz06xJXrxZk4uM5eLlSO8EpOIvS-jynzeh4fNybvXvu1dTg9n9vNgJALn4bd3xoREfVnSmLdvwTRKIqPnIrctWOvxiRJSskjjTbOqo7s_IdohpvcTW8zA4v1Neez898AwQlK4-kiAhYtEApikLCUNfenQGryJVgzqaNsim41yK15AmV6QKNKTHGwn391hjU9fgJdA"/>
+<div class="absolute inset-0 bg-primary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+<div class="relative aspect-[4/3] rounded-xl overflow-hidden cursor-pointer hover:ring-2 hover:ring-white/30 transition-all border border-white/5 group">
+<img class="w-full h-full object-cover transition-transform group-hover:scale-110 duration-500" data-alt="An aerial landscape shot of fog-covered mountains during the golden hour. The peaks pierce through a thick sea of soft clouds, with the sunset casting long, warm shadows of deep orange and purple. The mood is serene, natural, and majestic, providing a calming and spacious background for a digital interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKIbm2yC9ZzZTNoJGA4r-QxEuAKJQXUmddBCePMrgSFqNkFlJFWsyYpFiSlrnaSvdRYG9BGkiIbc8ovuXPA82067GzGBXUjKJmDe9DVGVR0MKjrjrf6nQUtEYeWbVvpZIUKkMdLWZQ_TQwUysJpB4gV4bfuhEYqbSScrE5bDdosadYYkFrURWMcb1lPvsYviuzlhGpKqj9hmtt2bBBJ8afxgxkJkLl5-VqfWslWyGYvF1q_rIDOD0hk7YNTd4ifCX6LfIrC7v16-c"/>
+</div>
+<div class="relative aspect-[4/3] rounded-xl overflow-hidden cursor-pointer hover:ring-2 hover:ring-white/30 transition-all border border-white/5 group">
+<img class="w-full h-full object-cover transition-transform group-hover:scale-110 duration-500" data-alt="A minimalist 3D render of architectural waves in a monochromatic white space. The curves are smooth and liquid-like, with soft shadows creating depth and a sense of architectural purity. The lighting is diffused and bright, creating a clean high-key aesthetic that feels premium and future-focused." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJ8xB8ssPRNW5xY_6mF7xQDzZ2dq4SOgSW9-baoXY71Xjoe8UuiYrmr2LRKBn_4TyN9ps4C5rEIoDiBxM4JmFDsQ9gIuMzmm4wgrh00PbuoIN1n7eByc8uvAm1t09AvAhwOg5RHWqwKUA_r4wfMEUg_3iXgN2Nwl0kenOeh4TzY1wUk7eHOX2vFuWoVyb-aJZB8YnGX0QSgUUDXojP0nfzvM2nNqbkAK5EIYMUc65ftVIEdqcQhnexiEeHG_7vpmh9eZpVgfaRARM"/>
+</div>
+<div class="relative aspect-[4/3] rounded-xl overflow-hidden cursor-pointer hover:ring-2 hover:ring-white/30 transition-all border border-white/5 group">
+<img class="w-full h-full object-cover transition-transform group-hover:scale-110 duration-500" data-alt="A deep space nebula image with vibrant swirls of magenta, violet, and obsidian. Pinpoints of distant stars create a shimmering texture across the dark cosmic clouds. The visual style is vast and dramatic, with a focus on rich color saturations and deep blacks, evoking a high-performance gaming or developer feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCS0qQca33ckllc5xG9hGqFzz7e_vmrAlgmTNFuCuLH1-lVir1G1Xpb64Umby4XnxYN9WaQCzSE8mJaQRsRyIlmdJbaMS4c0i2UITd4DFTl739KTTmjyLP6-c1IE-eaAMalzeh7edrUAB0hBnxoGG1VP87W9D8qGcjn6G0Wt7vFa5sQ37LOm-f8F205YsZ4GevYwsINn01SdMBI2_KZbwtNb3zMmWFWQXK-BxL0d12hL27y4d9FiG0TWeTH4voAFuZ5S52nDdwiFd8"/>
+</div>
+</div>
+</div>
+<!-- Bento Grid for Detailed Settings -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Lock Screen Status -->
+<div class="glass-card p-window-padding rounded-2xl flex flex-col gap-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">notifications_active</span>
+<h4 class="font-title-lg text-body-base font-semibold">Lock Screen Status</h4>
+</div>
+<p class="text-body-sm text-on-surface-variant">Choose an app to show detailed status on the lock screen.</p>
+<div class="space-y-2 mt-2">
+<div class="flex items-center justify-between p-3 bg-primary-container/10 border border-primary/20 rounded-xl cursor-pointer">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">calendar_today</span>
+<span class="text-body-base">Calendar</span>
+</div>
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">radio_button_checked</span>
+</div>
+<div class="flex items-center justify-between p-3 bg-white/5 hover:bg-white/10 border border-white/5 rounded-xl cursor-pointer transition-colors">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">mail</span>
+<span class="text-body-base">Mail</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant/30">radio_button_unchecked</span>
+</div>
+<div class="flex items-center justify-between p-3 bg-white/5 hover:bg-white/10 border border-white/5 rounded-xl cursor-pointer transition-colors">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">partly_cloudy_day</span>
+<span class="text-body-base">Weather</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant/30">radio_button_unchecked</span>
+</div>
+</div>
+</div>
+<!-- Security & Display -->
+<div class="space-y-gutter">
+<!-- Background Toggle -->
+<div class="glass-card p-5 rounded-2xl flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-xl bg-secondary-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">visibility</span>
+</div>
+<div>
+<h4 class="text-body-base font-semibold">Sign-in Screen</h4>
+<p class="text-[12px] text-on-surface-variant">Show lock screen background</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div>
+<!-- Timeout Settings -->
+<div class="glass-card p-5 rounded-2xl space-y-4">
+<div class="flex items-center gap-4 mb-2">
+<div class="w-10 h-10 rounded-xl bg-tertiary-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary">timer</span>
+</div>
+<h4 class="text-body-base font-semibold">Timeout Settings</h4>
+</div>
+<div class="flex items-center justify-between py-2 border-b border-white/5">
+<span class="text-body-sm">Screen turn off after</span>
+<select class="bg-surface-container-high border border-white/10 rounded-lg text-body-sm px-3 py-1 focus:ring-1 focus:ring-primary outline-none">
+<option>5 minutes</option>
+<option selected="">10 minutes</option>
+<option>30 minutes</option>
+<option>Never</option>
+</select>
+</div>
+<div class="flex items-center justify-between py-2">
+<span class="text-body-sm">Sleep transition after</span>
+<select class="bg-surface-container-high border border-white/10 rounded-lg text-body-sm px-3 py-1 focus:ring-1 focus:ring-primary outline-none">
+<option>15 minutes</option>
+<option selected="">30 minutes</option>
+<option>1 hour</option>
+<option>Never</option>
+</select>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Actions -->
+<div class="flex items-center justify-end gap-3 pb-24">
+<button class="px-6 py-2 rounded-xl text-body-sm hover:bg-white/5 transition-colors">Discard changes</button>
+<button class="px-6 py-2 bg-primary-container text-white font-semibold rounded-xl text-body-sm shadow-lg hover:shadow-primary/20 active:scale-95 transition-all">Apply Settings</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar (The Taskbar) -->
+<nav class="fixed bottom-4 left-1/2 -translate-x-1/2 w-fit min-w-[320px] flex justify-center items-center gap-gutter px-6 py-2 z-50 bg-surface/60 backdrop-blur-[30px] rounded-full border-t border-white/10 shadow-lg">
+<div class="flex flex-col items-center gap-1 cursor-pointer hover:-translate-y-1 transition-transform duration-200">
+<span class="material-symbols-outlined text-primary text-[28px]">window</span>
+<span class="text-label-mono font-label-mono text-[10px] text-primary font-bold">Start</span>
+<div class="w-1 h-1 bg-primary rounded-full"></div>
+</div>
+<div class="flex flex-col items-center gap-1 cursor-pointer hover:-translate-y-1 transition-transform duration-200 opacity-80 group">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors text-[24px]">folder_open</span>
+<span class="text-label-mono font-label-mono text-[10px]">Files</span>
+</div>
+<div class="flex flex-col items-center gap-1 cursor-pointer hover:-translate-y-1 transition-transform duration-200 opacity-80 group">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors text-[24px]">terminal</span>
+<span class="text-label-mono font-label-mono text-[10px]">Terminal</span>
+</div>
+<div class="flex flex-col items-center gap-1 cursor-pointer hover:-translate-y-1 transition-transform duration-200 opacity-80 group">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors text-[24px]">language</span>
+<span class="text-label-mono font-label-mono text-[10px]">Web</span>
+</div>
+</nav>
+<script>
+    // Subtle interactivity
+    document.querySelectorAll('.aspect-\\[4\\/3\\]').forEach(card => {
+      card.addEventListener('click', function() {
+        // Mocking selection change
+        document.querySelectorAll('.aspect-\\[4\\/3\\]').forEach(c => {
+          c.classList.remove('ring-2', 'ring-primary', 'border-2', 'border-surface', 'shadow-lg');
+          c.classList.add('border-white/5');
+          const check = c.querySelector('.bg-primary\\/20');
+          if (check) check.remove();
+        });
+        
+        this.classList.add('ring-2', 'ring-primary', 'border-2', 'border-surface', 'shadow-lg');
+        this.classList.remove('border-white/5');
+        const overlay = document.createElement('div');
+        overlay.className = "absolute inset-0 bg-primary/20 flex items-center justify-center";
+        overlay.innerHTML = `<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">check_circle</span>`;
+        this.appendChild(overlay);
+        
+        // Update large preview image (mock)
+        const newImgSrc = this.querySelector('img').src;
+        document.querySelector('.aspect-video img').style.opacity = '0.5';
+        setTimeout(() => {
+          document.querySelector('.aspect-video img').src = newImgSrc;
+          document.querySelector('.aspect-video img').style.opacity = '1';
+        }, 300);
+      });
+    });
+
+    // Clock update simulation
+    function updateClock() {
+      const now = new Date();
+      const hours = now.getHours().toString().padStart(2, '0');
+      const mins = now.getMinutes().toString().padStart(2, '0');
+      const taskbarClock = document.querySelector('.flex-col.items-end span:first-child');
+      if (taskbarClock) taskbarClock.innerText = `${hours}:${mins} ${hours >= 12 ? 'PM' : 'AM'}`;
+    }
+    setInterval(updateClock, 1000);
+  </script>
+</body></html>

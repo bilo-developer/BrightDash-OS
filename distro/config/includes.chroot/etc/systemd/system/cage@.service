@@ -1,0 +1,29 @@
+[Unit]
+Description=BrightDash Kiosk Shell on %I
+After=systemd-user-sessions.service
+Wants=dbus.socket systemd-logind.service
+After=dbus.socket systemd-logind.service
+Conflicts=getty@%i.service
+After=getty@%i.service
+
+[Service]
+Type=simple
+User=brightdash
+PAMName=login
+TTYPath=/dev/%I
+StandardInput=tty
+StandardOutput=journal
+StandardError=journal
+
+# Cage launches BrightDash in fullscreen kiosk mode.
+ExecStart=/usr/bin/cage -- /opt/brightdash/bright_dash
+
+Restart=always
+RestartSec=3
+
+# Environment for Wayland + audio.
+Environment=XDG_RUNTIME_DIR=/run/user/1000
+Environment=WLR_LIBINPUT_NO_DEVICES=1
+
+[Install]
+WantedBy=graphical.target

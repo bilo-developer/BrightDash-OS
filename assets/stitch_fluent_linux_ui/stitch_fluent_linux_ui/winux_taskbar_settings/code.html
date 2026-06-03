@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Winux OS - Taskbar Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-color: #131313;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .mica-surface {
+            background: rgba(32, 32, 32, 0.8);
+            backdrop-filter: blur(40px) saturate(150%);
+            -webkit-backdrop-filter: blur(40px) saturate(150%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.2s ease;
+        }
+
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .active-nav-indicator {
+            position: absolute;
+            left: 0;
+            width: 3px;
+            height: 16px;
+            background-color: #a3c9ff;
+            border-radius: 0 4px 4px 0;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .toggle-switch {
+            width: 40px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            position: relative;
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .toggle-switch.active {
+            background: #0078d4;
+            border-color: #0078d4;
+        }
+
+        .toggle-knob {
+            width: 12px;
+            height: 12px;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+            top: 3px;
+            left: 4px;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .active .toggle-knob {
+            transform: translateX(20px);
+        }
+
+        .app-window-shadow {
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed": "#d3e3ff",
+                        "on-tertiary": "#512300",
+                        "on-primary-container": "#ffffff",
+                        "tertiary-container": "#bc5b00",
+                        "on-secondary-fixed": "#3a0b00",
+                        "on-error-container": "#ffdad6",
+                        "on-primary": "#00315c",
+                        "inverse-on-surface": "#303030",
+                        "on-secondary-container": "#ffe7e0",
+                        "error-container": "#93000a",
+                        "tertiary-fixed": "#ffdbc8",
+                        "error": "#ffb4ab",
+                        "secondary-container": "#c33900",
+                        "primary-container": "#0078d4",
+                        "inverse-surface": "#e5e2e1",
+                        "surface-tint": "#a3c9ff",
+                        "surface": "#131313",
+                        "on-tertiary-fixed": "#311300",
+                        "tertiary": "#ffb689",
+                        "on-primary-fixed-variant": "#004883",
+                        "tertiary-fixed-dim": "#ffb689",
+                        "surface-bright": "#393939",
+                        "secondary-fixed-dim": "#ffb59e",
+                        "surface-container-low": "#1b1b1c",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-surface-variant": "#c0c7d4",
+                        "on-surface": "#e5e2e1",
+                        "on-tertiary-fixed-variant": "#743500",
+                        "surface-container": "#202020",
+                        "secondary": "#ffb59e",
+                        "background": "#131313",
+                        "on-tertiary-container": "#ffffff",
+                        "surface-variant": "#353535",
+                        "surface-container-high": "#2a2a2a",
+                        "surface-container-highest": "#353535",
+                        "outline-variant": "#404752",
+                        "surface-dim": "#131313",
+                        "on-error": "#690005",
+                        "inverse-primary": "#0060ab",
+                        "secondary-fixed": "#ffdbd0",
+                        "primary-fixed-dim": "#a3c9ff",
+                        "primary": "#a3c9ff",
+                        "on-secondary": "#5e1700",
+                        "on-secondary-fixed-variant": "#852400",
+                        "outline": "#8a919e",
+                        "on-primary-fixed": "#001c39",
+                        "on-background": "#e5e2e1"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "4px",
+                        "taskbar-height": "48px",
+                        "gutter": "16px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "24px",
+                        "window-padding": "24px"
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface flex items-center justify-center h-screen overflow-hidden">
+<!-- Desktop Background Container -->
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover opacity-40 blur-sm scale-105" data-alt="A sophisticated abstract desktop wallpaper featuring fluid, wave-like gradients in deep midnight blues, vibrant amethysts, and soft charcoal. The lighting is moody and cinematic, with glowing edges that suggest a high-performance digital environment. The aesthetic is professional, clean, and perfectly suited for a modern open-source operating system in dark mode." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQBu0r8A_KWBwuXJwo3J7N42c4zAS_ya3L3NE2nbEMDrG3VtaTjjOw1FRPV-dwic9KOanotk650x8aAnkL4d3cv-0CrAXFBV5eLNotymerT8WHHJ22r6yCtNtZQ3I0_9qo0uDgxfJ13ZvvNp__2fubYU9FjhPh74ssb_2eXN8yiLQUd9NWNMNH8jeEwc1GCcPmss8fJ_VnMwhSXF5AIdxeZc8AW3ETa27OfYvI4iR8k0FLy_WxPkH0oI4493nMzR0JqGyQusX6nDA"/>
+</div>
+<!-- Main Settings Window -->
+<main class="mica-surface w-[1000px] h-[700px] rounded-xl flex overflow-hidden app-window-shadow relative z-10 animate-in fade-in zoom-in duration-500">
+<!-- Sidebar Navigation -->
+<aside class="w-72 flex flex-col border-r border-white/5 py-6">
+<div class="px-6 mb-8 flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined text-xl">account_circle</span>
+</div>
+<div>
+<h2 class="font-headline-md text-body-base font-semibold leading-tight">Admin User</h2>
+<p class="text-body-sm text-on-surface-variant">Local Account</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1 px-2">
+<button class="w-full flex items-center gap-3 px-4 py-2 rounded-lg text-on-surface-variant hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined">home</span>
+<span class="text-body-sm">System</span>
+</button>
+<button class="w-full flex items-center gap-3 px-4 py-2 rounded-lg text-on-surface-variant hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined">devices</span>
+<span class="text-body-sm">Bluetooth &amp; devices</span>
+</button>
+<button class="w-full flex items-center gap-3 px-4 py-2 rounded-lg text-on-surface-variant hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined">wifi</span>
+<span class="text-body-sm">Network &amp; internet</span>
+</button>
+<!-- Active Item -->
+<div class="relative">
+<div class="active-nav-indicator top-1/2 -translate-y-1/2"></div>
+<button class="w-full flex items-center gap-3 px-4 py-2 rounded-lg bg-white/10 text-primary font-medium transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">palette</span>
+<span class="text-body-sm">Personalization</span>
+</button>
+</div>
+<button class="w-full flex items-center gap-3 px-4 py-2 rounded-lg text-on-surface-variant hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined">apps</span>
+<span class="text-body-sm">Apps</span>
+</button>
+<button class="w-full flex items-center gap-3 px-4 py-2 rounded-lg text-on-surface-variant hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined">person</span>
+<span class="text-body-sm">Accounts</span>
+</button>
+<button class="w-full flex items-center gap-3 px-4 py-2 rounded-lg text-on-surface-variant hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined">update</span>
+<span class="text-body-sm">Winux Update</span>
+</button>
+</nav>
+<div class="px-6 mt-auto">
+<div class="flex items-center gap-2 text-on-surface-variant text-xs opacity-50">
+<span class="material-symbols-outlined text-sm">verified_user</span>
+                    Winux OS Enterprise
+                </div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<section class="flex-1 flex flex-col overflow-y-auto">
+<!-- Window Title Bar Actions -->
+<div class="flex justify-end p-2 gap-2 h-10">
+<button class="w-8 h-8 flex items-center justify-center rounded-md hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined text-lg">minimize</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-md hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined text-lg">square</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-md hover:bg-red-500/80 transition-colors">
+<span class="material-symbols-outlined text-lg">close</span>
+</button>
+</div>
+<div class="px-window-padding pb-window-padding">
+<!-- Breadcrumbs -->
+<nav class="flex items-center gap-2 text-xs text-on-surface-variant mb-6">
+<span>Personalization</span>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+<span class="text-on-surface">Taskbar</span>
+</nav>
+<h1 class="text-headline-md font-bold mb-8">Taskbar</h1>
+<!-- Taskbar Items Section -->
+<div class="mb-10">
+<h3 class="text-body-base font-semibold mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">apps</span>
+                        Taskbar items
+                    </h3>
+<p class="text-body-sm text-on-surface-variant mb-4">Show or hide buttons that appear on the taskbar</p>
+<div class="space-y-1">
+<div class="glass-card flex items-center justify-between p-4 rounded-xl">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant">search</span>
+<span class="text-body-sm">Search</span>
+</div>
+<div class="toggle-switch active" onclick="this.classList.toggle('active')">
+<div class="toggle-knob"></div>
+</div>
+</div>
+<div class="glass-card flex items-center justify-between p-4 rounded-xl">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant">grid_view</span>
+<span class="text-body-sm">Task view</span>
+</div>
+<div class="toggle-switch active" onclick="this.classList.toggle('active')">
+<div class="toggle-knob"></div>
+</div>
+</div>
+<div class="glass-card flex items-center justify-between p-4 rounded-xl">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant">widgets</span>
+<span class="text-body-sm">Widgets</span>
+</div>
+<div class="toggle-switch" onclick="this.classList.toggle('active')">
+<div class="toggle-knob"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- System Tray Icons Section -->
+<div class="mb-10">
+<h3 class="text-body-base font-semibold mb-3">System tray icons</h3>
+<div class="space-y-1">
+<div class="glass-card flex items-center justify-between p-4 rounded-xl">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant">keyboard_arrow_up</span>
+<span class="text-body-sm">Hidden icon menu</span>
+</div>
+<div class="toggle-switch active" onclick="this.classList.toggle('active')">
+<div class="toggle-knob"></div>
+</div>
+</div>
+<div class="glass-card flex items-center justify-between p-4 rounded-xl">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant">keyboard</span>
+<span class="text-body-sm">Touch keyboard</span>
+</div>
+<div class="toggle-switch" onclick="this.classList.toggle('active')">
+<div class="toggle-knob"></div>
+</div>
+</div>
+<div class="glass-card flex items-center justify-between p-4 rounded-xl">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant">touchpad_mouse</span>
+<span class="text-body-sm">Virtual touchpad</span>
+</div>
+<div class="toggle-switch" onclick="this.classList.toggle('active')">
+<div class="toggle-knob"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Taskbar Behaviors Section -->
+<div class="mb-10">
+<h3 class="text-body-base font-semibold mb-3">Taskbar behaviors</h3>
+<p class="text-body-sm text-on-surface-variant mb-4">Taskbar alignment, badging, and multiple displays</p>
+<div class="space-y-1">
+<!-- Dropdown Row -->
+<div class="glass-card flex items-center justify-between p-4 rounded-xl">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant">align_center</span>
+<span class="text-body-sm">Taskbar alignment</span>
+</div>
+<div class="relative group">
+<button class="flex items-center gap-4 px-4 py-1.5 rounded bg-white/5 border border-white/10 hover:bg-white/10 transition-colors">
+<span class="text-xs">Center</span>
+<span class="material-symbols-outlined text-xs">expand_more</span>
+</button>
+<!-- Tooltip/Dropdown simulation -->
+<div class="absolute right-0 mt-2 w-32 mica-surface rounded-lg hidden group-hover:block z-20 border border-white/10 overflow-hidden shadow-xl">
+<div class="px-4 py-2 hover:bg-primary/20 text-xs cursor-pointer text-primary">Center</div>
+<div class="px-4 py-2 hover:bg-white/5 text-xs cursor-pointer">Left</div>
+</div>
+</div>
+</div>
+<!-- Toggles -->
+<div class="glass-card flex items-center justify-between p-4 rounded-xl">
+<div class="flex flex-col">
+<span class="text-body-sm">Automatically hide the taskbar</span>
+</div>
+<div class="toggle-switch" onclick="this.classList.toggle('active')">
+<div class="toggle-knob"></div>
+</div>
+</div>
+<div class="glass-card flex items-center justify-between p-4 rounded-xl">
+<div class="flex flex-col">
+<span class="text-body-sm">Show badges on taskbar apps</span>
+</div>
+<div class="toggle-switch active" onclick="this.classList.toggle('active')">
+<div class="toggle-knob"></div>
+</div>
+</div>
+<div class="glass-card flex items-center justify-between p-4 rounded-xl">
+<div class="flex flex-col">
+<span class="text-body-sm">Show my taskbar on all displays</span>
+</div>
+<div class="toggle-switch active" onclick="this.classList.toggle('active')">
+<div class="toggle-knob"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Taskbar (The Anchor) -->
+<nav class="fixed bottom-4 left-1/2 -translate-x-1/2 w-fit min-w-[320px] flex justify-center items-center gap-gutter px-6 py-2 z-50 bg-surface/60 backdrop-blur-[30px] rounded-full border-t border-white/10 shadow-lg">
+<button class="relative flex flex-col items-center justify-center p-2 rounded-full hover:bg-white/10 transition-all duration-200 hover:-translate-y-1 after:content-[''] after:absolute after:-bottom-1 after:w-1 after:h-1 after:bg-primary after:rounded-full">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">window</span>
+<span class="text-label-mono text-primary font-bold mt-0.5">Start</span>
+</button>
+<button class="flex flex-col items-center justify-center p-2 rounded-full hover:bg-white/10 opacity-80 transition-all duration-200 hover:-translate-y-1">
+<span class="material-symbols-outlined text-on-surface-variant">folder_open</span>
+<span class="text-label-mono text-on-surface-variant mt-0.5">Files</span>
+</button>
+<button class="flex flex-col items-center justify-center p-2 rounded-full hover:bg-white/10 opacity-80 transition-all duration-200 hover:-translate-y-1">
+<span class="material-symbols-outlined text-on-surface-variant">terminal</span>
+<span class="text-label-mono text-on-surface-variant mt-0.5">Terminal</span>
+</button>
+<button class="flex flex-col items-center justify-center p-2 rounded-full hover:bg-white/10 opacity-80 transition-all duration-200 hover:-translate-y-1">
+<span class="material-symbols-outlined text-on-surface-variant">language</span>
+<span class="text-label-mono text-on-surface-variant mt-0.5">Web</span>
+</button>
+<div class="h-8 w-px bg-white/10 mx-2"></div>
+<div class="flex items-center gap-4 px-2">
+<div class="flex flex-col items-end">
+<span class="text-[11px] font-medium leading-none">12:45 PM</span>
+<span class="text-[10px] opacity-60 leading-none">10/24/2023</span>
+</div>
+<div class="flex gap-2">
+<span class="material-symbols-outlined text-sm opacity-70">wifi</span>
+<span class="material-symbols-outlined text-sm opacity-70">battery_full</span>
+</div>
+</div>
+</nav>
+<script>
+        // Simple micro-interaction for the sidebar items
+        document.querySelectorAll('aside nav button').forEach(button => {
+            button.addEventListener('mousedown', () => {
+                button.classList.add('scale-95');
+            });
+            button.addEventListener('mouseup', () => {
+                button.classList.remove('scale-95');
+            });
+        });
+    </script>
+</body></html>

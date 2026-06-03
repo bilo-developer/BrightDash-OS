@@ -1,0 +1,84 @@
+# ─── BrightDash OS — Paket Listesi ─────────────────────────────────────────
+# Bu dosya live-build tarafından chroot'a kurulacak paketleri tanımlar.
+
+# Temel sistem
+linux-image-amd64
+initramfs-tools
+live-boot
+live-config
+systemd-sysv
+dbus
+network-manager
+wpasupplicant
+sudo
+locales
+
+# Donanım Sürücüleri (Wi-Fi ve GPU Firmware - Bare Metal İçin Kritik)
+firmware-linux
+firmware-iwlwifi
+firmware-realtek
+firmware-atheros
+firmware-brcm80211
+
+# Display — labwc Wayland compositor (çoklu pencere + çoklu monitör)
+labwc
+wlr-randr
+kanshi
+swaybg
+wl-clipboard
+
+# Flutter runtime bağımlılıkları
+libgtk-3-0t64
+libblkid1
+liblzma5
+libepoxy0
+libglib2.0-0t64
+
+# İletişim uygulamaları
+firefox-esr
+thunderbird
+
+# Dosya yönetimi
+thunar
+
+# Güvenlik
+firejail
+apparmor
+apparmor-utils
+
+# Ses sistemi
+pipewire
+pipewire-pulse
+wireplumber
+
+# Sistem araçları
+htop
+nano
+curl
+wget
+ca-certificates
+gnupg
+
+# Fontlar (Flutter UI için)
+fonts-dejavu-core
+fonts-noto
+fonts-noto-color-emoji
+
+# Dahili Uygulamalar için Gerekli
+mpv
+pkexec
+
+# OCR (Görselden Metin Çıkarma)
+tesseract-ocr
+tesseract-ocr-tur
+tesseract-ocr-eng
+grim
+slurp
+
+# Media players and utils
+mpv
+imv
+xdg-utils
+
+# Flatpak for App Store
+flatpak

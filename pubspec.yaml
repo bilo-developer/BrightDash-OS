@@ -1,0 +1,30 @@
+name: bright_dash
+description: Secure Desktop Shell & Application Launcher for BrightDash OS.
+publish_to: 'none'
+version: 2.0.0+1
+
+environment:
+  sdk: ^3.7.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  window_manager: ^0.4.3
+  provider: ^6.1.2
+  shared_preferences: ^2.3.3
+  path: ^1.9.0
+  crypto: ^3.0.3
+  palette_generator: ^0.3.3+7
+  qr_flutter: ^4.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/wallpaper/
+    - assets/wallpaper/thumbnail/

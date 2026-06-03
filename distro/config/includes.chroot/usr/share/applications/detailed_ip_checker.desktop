@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Detailed IP Checker
+Comment=Check IP details securely
+Exec=/usr/local/bin/detailed_ip_checker
+Icon=network-wired
+Terminal=false
+Type=Application
+Categories=Utility;Network;

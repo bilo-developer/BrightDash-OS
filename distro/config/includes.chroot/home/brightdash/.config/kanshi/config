@@ -1,0 +1,15 @@
+# ─── BrightDash OS — Kanshi Multi-Monitor Configuration ─────────────────────
+# kanshi automatically detects connected displays and configures them.
+# Profiles are matched top-to-bottom based on connected outputs.
+
+# Profile: Single monitor (fallback — any single display)
+profile single {
+    output * enable mode 1920x1080 position 0,0 scale 1
+}
+
+# Profile: Dual monitor — side by side
+# When any two monitors are connected, place second to the right.
+profile dual {
+    output * enable position 0,0
+    output * enable position 1920,0
+}

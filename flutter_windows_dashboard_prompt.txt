@@ -1,0 +1,29 @@
+Act as an Expert Flutter Developer. Design and write the core architecture and UI code for a professional Windows Desktop Application using Flutter. This application will serve as an advanced "System Dashboard and Application Launcher."
+
+The code must be highly modular, clean, and strictly professional (no jokes or easter eggs). Please provide the necessary pubspec.yaml dependencies and the core Dart files.
+
+Core Requirements & Features:
+
+1. Application Launcher Integration:
+* Implement the logic to access and list installed applications on the Windows system. (Assume the use of native Windows APIs or Dart's Process class to scan common directories like Start Menu paths or Desktop).
+* The UI must display these applications in a clean grid or list format.
+* Implement a "double-click to launch" feature using Dart's Process.run() or similar method to execute the targeted .exe files directly from the Flutter app.
+
+2. Custom Widget Engine & Dashboard:
+* Create a flexible, grid-based dashboard interface.
+* Implement a custom widget system where users can add, resize, and move functional widgets (e.g., System Clock, Quick Shortcuts, System Resource Mockups).
+* Provide the foundational code for a "Widget Builder" or edit mode, allowing users to customize the layout of their dashboard.
+
+3. UI / UX Design (Modern & Professional):
+* Use a highly professional, sleek dark mode theme inspired by Windows 11 Fluent Design / Material 3.
+* Incorporate glassmorphism effects (using BackdropFilter), rounded corners, and smooth transitions.
+* The interface should feel like a native, premium system tool, not a web page.
+
+4. Dual-Monitor & Window Management:
+* The application must be designed with multi-monitor support in mind. 
+* Utilize packages like window_manager or desktop_multi_window to ensure the app can be seamlessly dragged across different screens, maximized properly, or even spawn secondary windows for different monitors.
+* Include custom title bar implementation (frameless window) with native-feeling minimize, maximize, and close functionalities.
+
+5. Code Structure:
+* Separate the UI logic from the system interaction logic.
+* Provide clear comments explaining where the system-level executable scanning and launching logic occurs, so I can easily expand upon it.

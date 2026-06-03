@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<labwc_config>
+  <core>
+    <decoration>server</decoration>
+    <gap>0</gap>
+    <adaptiveSync>no</adaptiveSync>
+    <reuseOutputMode>yes</reuseOutputMode>
+  </core>
+
+  <!-- Leave 40px at the top for BrightDash Top Panel -->
+  <margins>
+    <top>40</top>
+    <bottom>0</bottom>
+    <left>0</left>
+    <right>0</right>
+  </margins>
+
+  <!-- Theme: dark, minimal decorations for external apps -->
+  <theme>
+    <name></name>
+    <titlebar>
+      <height>24</height>
+      <buttonLayout>MC</buttonLayout> <!-- Only Maximize and Close, no minimize! -->
+    </titlebar>
+    <font>
+      <name>Noto Sans</name>
+      <size>11</size>
+    </font>
+  </theme>
+
+  <!-- Focus follows mouse, raise on focus -->
+  <focus>
+    <followMouse>no</followMouse>
+    <raiseOnFocus>yes</raiseOnFocus>
+  </focus>
+
+  <!-- Keyboard shortcuts -->
+  <keyboard>
+    <!-- Close active window -->
+    <keybind key="A-F4">
+      <action name="Close"/>
+    </keybind>
+    <!-- Fullscreen toggle -->
+    <keybind key="A-F11">
+      <action name="ToggleFullscreen"/>
+    </keybind>
+    <!-- Snap left/right for dual monitor productivity -->
+    <keybind key="W-Left">
+      <action name="SnapToEdge"><direction>left</direction></action>
+    </keybind>
+    <keybind key="W-Right">
+      <action name="SnapToEdge"><direction>right</direction></action>
+    </keybind>
+    <keybind key="W-Up">
+      <action name="ToggleMaximize"/>
+    </keybind>
+  </keyboard>
+
+  <!-- Window Rules: BrightDash runs as background shell -->
+  <windowRules>
+    <windowRule identifier="bright_dash" title="bright_dash">
+      <action name="ToggleAlwaysOnBottom"/>
+      <action name="ToggleFullscreen"/>
+      <skipTaskbar>yes</skipTaskbar>
+      <fixedPosition>yes</fixedPosition>
+    </windowRule>
+  </windowRules>
+</labwc_config>

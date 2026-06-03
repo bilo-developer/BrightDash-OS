@@ -1,0 +1,92 @@
+#!/bin/bash
+# BrightDash OS — Post-Install Hook Script
+# Runs inside chroot during live-build to configure the system.
+# NOTE: systemctl is NOT available in chroot. Use symlinks instead.
+
+set -e
+
+echo "[BrightDash] Setting up system..."
+
+# ─── 1. Create brightdash user ──────────────────────────────────────────────
+if ! id -u brightdash &>/dev/null; then
+    useradd -m -s /bin/bash -G video,audio,render,input,tty brightdash
+    echo "brightdash:brightdash" | chpasswd
+    echo "[BrightDash] User 'brightdash' created."
+fi
+
+# Add to sudo group.
+usermod -aG sudo brightdash
+
+# ─── 2. Enable labwc desktop service (via symlink, not systemctl) ────────────
+mkdir -p /etc/systemd/system/graphical.target.wants
+ln -sf /etc/systemd/system/brightdash@.service \
+    /etc/systemd/system/graphical.target.wants/brightdash@tty1.service
+echo "[BrightDash] labwc desktop service enabled on tty1 (via symlink)."
+
+# Set graphical target as default.
+ln -sf /lib/systemd/system/graphical.target /etc/systemd/system/default.target
+
+# ─── 3. Auto-login on tty1 ──────────────────────────────────────────────────
+mkdir -p /etc/systemd/system/getty@tty1.service.d
+cat > /etc/systemd/system/getty@tty1.service.d/override.conf << 'EOF'
+[Service]
+ExecStart=
+ExecStart=-/sbin/agetty --autologin brightdash --noclear %I $TERM
+EOF
+echo "[BrightDash] Auto-login configured for tty1."
+
+# ─── 4. Set locale ──────────────────────────────────────────────────────────
+if [ -f /etc/locale.gen ]; then
+    sed -i 's/# en_US.UTF-8 UTF-8/en_US.UTF-8 UTF-8/' /etc/locale.gen
+    sed -i 's/# tr_TR.UTF-8 UTF-8/tr_TR.UTF-8 UTF-8/' /etc/locale.gen
+    locale-gen || true
+fi
+
+# ─── 5. Configure PipeWire audio ────────────────────────────────────────────
+mkdir -p /home/brightdash/.config/systemd/user/default.target.wants
+ln -sf /usr/lib/systemd/user/pipewire.service \
+    /home/brightdash/.config/systemd/user/default.target.wants/pipewire.service 2>/dev/null || true
+ln -sf /usr/lib/systemd/user/pipewire-pulse.service \
+    /home/brightdash/.config/systemd/user/default.target.wants/pipewire-pulse.service 2>/dev/null || true
+ln -sf /usr/lib/systemd/user/wireplumber.service \
+    /home/brightdash/.config/systemd/user/default.target.wants/wireplumber.service 2>/dev/null || true
+
+# ─── 6. Set permissions ─────────────────────────────────────────────────────
+chmod +x /opt/brightdash/bright_dash 2>/dev/null || true
+chown -R brightdash:brightdash /home/brightdash
+
+# Make labwc autostart executable
+chmod +x /home/brightdash/.config/labwc/autostart 2>/dev/null || true
+
+# ─── 7. Create BrightDash data directory ────────────────────────────────────
+mkdir -p /data/brightdash/sessions
+mkdir -p /data/brightdash/config
+mkdir -p /data/brightdash/ocr-temp
+chown -R brightdash:brightdash /data/brightdash
+
+# ─── 8. Enable NetworkManager (via symlink) ─────────────────────────────────
+mkdir -p /etc/systemd/system/multi-user.target.wants
+ln -sf /lib/systemd/system/NetworkManager.service \
+    /etc/systemd/system/multi-user.target.wants/NetworkManager.service 2>/dev/null || true
+echo "[BrightDash] NetworkManager enabled."
+
+# ─── 9. OCR: Verify Tesseract installation ──────────────────────────────────
+if command -v tesseract &>/dev/null; then
+    echo "[BrightDash] Tesseract OCR installed: $(tesseract --version 2>&1 | head -1)"
+else
+    echo "[BrightDash] WARNING: Tesseract OCR not found!"
+fi
+
+# ─── 10. Configure Vivaldi Repo & Passwordless apt-get ─────────────────────
+# Add Vivaldi repository
+wget -qO- https://repo.vivaldi.com/archive/linux_signing_key.pub | gpg --dearmor > /usr/share/keyrings/vivaldi-browser.gpg
+echo "deb [signed-by=/usr/share/keyrings/vivaldi-browser.gpg arch=$(dpkg --print-architecture)] https://repo.vivaldi.com/archive/deb/ stable main" > /etc/apt/sources.list.d/vivaldi.list
+
+# Allow brightdash user to run apt-get without password (for OOBE setup screen)
+echo "brightdash ALL=(ALL) NOPASSWD: /usr/bin/apt-get, /usr/bin/apt" > /etc/sudoers.d/brightdash-apt
+chmod 0440 /etc/sudoers.d/brightdash-apt
+
+# Also ensure detailed_ip_checker is executable
+chmod +x /usr/local/bin/detailed_ip_checker 2>/dev/null || true
+
+echo "[BrightDash] Setup complete!"

@@ -1,0 +1,10 @@
+# ─── BrightDash OS — labwc Autostart ────────────────────────────────────────
+# This script runs automatically when labwc starts.
+
+# Start kanshi for automatic multi-monitor detection
+kanshi &
+
+# Start PipeWire audio (if not started by systemd user session)
+pipewire &
+pipewire-pulse &
+wireplumber &
